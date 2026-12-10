@@ -1,0 +1,574 @@
+[
+  {
+    "sig": "quarkclouddriveai",
+    "name": "夸克网盘 AI",
+    "purpose": "AI 摘要/问答",
+    "advice": "删",
+    "why": "只有夸克客户端里才用得上",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "quarkclouddrive\\.contextmenuext|quark\\.contextmenuext",
+    "name": "夸克网盘（上传/备份）",
+    "purpose": "上传文件到网盘",
+    "advice": "删",
+    "why": "打开夸克客户端拖拽即可",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "yunshellext|yunshellexplorercommand|baidunetdisk",
+    "name": "百度网盘（上传）",
+    "purpose": "上传到百度网盘",
+    "advice": "删",
+    "why": "在网盘客户端里上传更快",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "360 ?zip",
+    "name": "360压缩",
+    "purpose": "压缩/解压",
+    "advice": "删",
+    "why": "已装 Bandizip，功能重复",
+    "fields": ["key", "owner", "impl"],
+    "verify": {
+      "when": "app-any-present",
+      "apps": ["Bandizip", "7-Zip", "WinRAR"],
+      "why": "这台机器上装有别的解压工具（Bandizip / 7-Zip / WinRAR 之一），功能重复",
+      "elseAdvice": "看",
+      "elseWhy": "没检测到 Bandizip / 7-Zip / WinRAR，删之前先确认你自己用什么解压"
+    }
+  },
+  {
+    "sig": "kwpsshellext|qingshellext|qingnsecontextmenu|kdesktopshellext|qkdesktopshellext|wpsappext",
+    "name": "WPS Office",
+    "purpose": "用 WPS 打开/转换",
+    "advice": "删",
+    "why": "「打开方式」里仍能选 WPS，不必占主菜单",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "aabdzctx|bandizipshellext",
+    "name": "Bandizip 压缩/解压",
+    "purpose": "压缩、解压、预览",
+    "advice": "留",
+    "why": "文件和文件夹右键的主力工具",
+    "exceptionMounts": "Directory\\\\Background|^Drive$",
+    "exceptionAdvice": "删"
+  },
+  {
+    "sig": "filesyncex|\\{cb3d0f55",
+    "name": "OneDrive 同步",
+    "purpose": "保留在设备/释放空间",
+    "advice": "删",
+    "why": "不靠 OneDrive 同步就不需要；文件照旧可访问"
+  },
+  {
+    "sig": "asshlext|75b003b6|hrcontextmenu|pcappstoreext",
+    "name": "火绒软件商店",
+    "purpose": "打开应用商店",
+    "advice": "删",
+    "why": "杀毒软件附带的推广入口"
+  },
+  {
+    "sig": "^nvcpl",
+    "name": "NVIDIA 控制面板（旧）",
+    "purpose": "显卡设置",
+    "advice": "删",
+    "why": "新入口 NVIDIA App 已替代它",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "nvapp|nvappshext|nvshell",
+    "name": "NVIDIA App",
+    "purpose": "显卡设置",
+    "advice": "留",
+    "why": "当前在用的显卡控制入口"
+  },
+  {
+    "sig": "123pan|123 ?云盘",
+    "name": "123 云盘",
+    "purpose": "上传/备份",
+    "advice": "删",
+    "why": "程序已不在，点了没反应",
+    "fields": ["key", "owner", "impl"],
+    "verify": {
+      "when": "path-dead",
+      "why": "程序已不在，点了没反应",
+      "elseAdvice": "看",
+      "elseWhy": "程序还在；用不用得上取决于你"
+    }
+  },
+  {
+    "sig": "midrop",
+    "name": "小米互传",
+    "purpose": "传文件到手机",
+    "advice": "删",
+    "why": "只在小米互传客户端里用",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "wetype",
+    "name": "微信输入法隔空传送",
+    "purpose": "传到手机",
+    "advice": "删",
+    "why": "在输入法里操作即可",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "sunshine",
+    "name": "Sunshine 串流共享",
+    "purpose": "把文件夹共享给串流端",
+    "advice": "删",
+    "why": "串流时在 Sunshine 面板里设置",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "zcode",
+    "name": "在 ZCode 中打开",
+    "purpose": "用编辑器打开目录",
+    "advice": "删",
+    "why": "从 ZCode 里打开项目更自然",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "git_gui|git gui",
+    "name": "Git GUI here",
+    "purpose": "图形化 Git",
+    "advice": "删",
+    "why": "几乎没人用；命令行/IDE 更常见"
+  },
+  {
+    "sig": "git_shell|git bash",
+    "name": "Git Bash here",
+    "purpose": "在目录开 Git Bash",
+    "advice": "留",
+    "why": "开发和版本管理常用入口"
+  },
+  {
+    "sig": "^wsl$|\\bwsl\\b",
+    "name": "在此处打开 WSL",
+    "purpose": "在目录启动 Linux 终端",
+    "advice": "看",
+    "why": "装了 WSL 才用得上；不常用 Linux 终端就不需要"
+  },
+  {
+    "sig": "^powershell$",
+    "name": "在此处打开 PowerShell",
+    "purpose": "在目录启动 PowerShell",
+    "advice": "留",
+    "why": "系统自带，装维护/脚本时用得上"
+  },
+  {
+    "sig": "copypath",
+    "name": "复制文件夹路径",
+    "purpose": "复制当前目录路径",
+    "advice": "删",
+    "why": "Win11 自带「复制为路径」",
+    "fields": ["key", "owner", "impl", "text"]
+  },
+  {
+    "sig": "copyaspath|copy as path",
+    "name": "复制为路径",
+    "purpose": "复制完整路径",
+    "advice": "留",
+    "why": "系统自带，比第三方 copypath 更可靠"
+  },
+  {
+    "sig": "^notepad$|^notepad\\.exe$",
+    "name": "用记事本打开",
+    "purpose": "以文本方式打开",
+    "advice": "删",
+    "why": "「打开方式」里能选",
+    "fields": ["key", "impl", "command"]
+  },
+  {
+    "sig": "editstickers",
+    "name": "添加贴纸",
+    "purpose": "往桌面贴贴纸",
+    "advice": "删",
+    "why": "极少用的桌面装饰"
+  },
+  {
+    "sig": "include in library|library location|3dad6c5d",
+    "name": "包含到库中",
+    "purpose": "把目录加进资料库",
+    "advice": "删",
+    "why": "库功能基本没人用了"
+  },
+  {
+    "sig": "^library folder context menu$",
+    "name": "库文件夹菜单",
+    "purpose": "库自身的右键项",
+    "advice": "留",
+    "why": "Windows 内置；删了库右键会缺项"
+  },
+  {
+    "sig": "offline files|474c98ee",
+    "name": "脱机文件",
+    "purpose": "网络文件离线可用",
+    "advice": "删",
+    "why": "家庭/个人环境不启用"
+  },
+  {
+    "sig": "workfolders|e61bf828",
+    "name": "工作文件夹",
+    "purpose": "企业文件同步",
+    "advice": "删",
+    "why": "企业功能，个人电脑用不到"
+  },
+  {
+    "sig": "d6791a63|fbeb8a05|manage-bde|encrypt-bde|unlock-bde|resume-bde|change-passphrase|change-pin",
+    "name": "BitLocker 磁盘加密",
+    "purpose": "加密/解锁磁盘",
+    "advice": "删",
+    "why": "系统支持 BitLocker；不用加密磁盘就可以删",
+    "verify": {
+      "when": "os-home",
+      "why": "家庭版不支持 BitLocker，这几条点了只会报错",
+      "elseAdvice": "看",
+      "elseWhy": "系统支持 BitLocker；不用加密磁盘就可以删，要用就留"
+    }
+  },
+  {
+    "sig": "596ab062|portable devices",
+    "name": "便携设备菜单",
+    "purpose": "管理便携设备",
+    "advice": "删",
+    "why": "没有对应硬件时是空壳"
+  },
+  {
+    "sig": "simpleshlext|5e2121ee|^burn handler$",
+    "name": "刻录 / 复制光盘",
+    "purpose": "刻录光盘",
+    "advice": "删",
+    "why": "现在几乎没人刻盘"
+  },
+  {
+    "sig": "burn",
+    "name": "刻录到光盘",
+    "purpose": "刻录光盘",
+    "advice": "删",
+    "why": "同上",
+    "fields": ["key", "owner"]
+  },
+  {
+    "sig": "9db7b9e4|ccd43e60",
+    "name": "系统内置扩展",
+    "purpose": "Windows 保留项",
+    "advice": "留",
+    "why": "系统功能依赖，别动"
+  },
+  {
+    "sig": "aloisonline|alwaysoffline",
+    "name": "始终脱机可用",
+    "purpose": "把网络文件设为离线",
+    "advice": "删",
+    "why": "与脱机文件同一套企业功能"
+  },
+  {
+    "sig": "restore previous versions|previous versions|previousversions",
+    "name": "还原以前的版本",
+    "purpose": "从卷影副本恢复",
+    "advice": "看",
+    "why": "开了系统还原才有用，用得少"
+  },
+  {
+    "sig": "giveaccess|modernshare|windows\\.share|ribbon modern share|shell extensions for sharing",
+    "name": "共享 / 授予访问权限",
+    "purpose": "局域网共享文件",
+    "advice": "看",
+    "why": "多机协作才需要"
+  },
+  {
+    "sig": "cast to device|playto|play to",
+    "name": "播放到设备",
+    "purpose": "投到电视/音箱",
+    "advice": "删",
+    "why": "有投屏需求再从播放器里投"
+  },
+  {
+    "sig": "troubleshootcompat|compatcontextmenu|^compatibility$",
+    "name": "兼容性疑难解答",
+    "purpose": "修复旧程序兼容性",
+    "advice": "留",
+    "why": "偶尔救急用"
+  },
+  {
+    "sig": "pintohome|pin to quick access|quickaccess",
+    "name": "固定到快速访问",
+    "purpose": "固定目录到侧栏",
+    "advice": "留",
+    "why": "常用目录很方便"
+  },
+  {
+    "sig": "^rotate$",
+    "name": "向右/向左旋转",
+    "purpose": "旋转图片",
+    "advice": "留",
+    "why": "系统自带，看图时顺手"
+  },
+  {
+    "sig": "setdesktopbackground|set as desktop",
+    "name": "设为桌面背景",
+    "purpose": "把图片设为壁纸",
+    "advice": "留",
+    "why": "系统自带常用功能"
+  },
+  {
+    "sig": "openas|open with|openwith",
+    "name": "打开方式",
+    "purpose": "换程序打开文件",
+    "advice": "留",
+    "why": "系统核心功能"
+  },
+  {
+    "sig": "^open$",
+    "name": "打开",
+    "purpose": "用默认程序打开",
+    "advice": "留",
+    "why": "最基础的操作"
+  },
+  {
+    "sig": "^sendto$|send to",
+    "name": "发送到",
+    "purpose": "发送到蓝牙/桌面等",
+    "advice": "留",
+    "why": "系统核心功能"
+  },
+  {
+    "sig": "^printto$|^print$",
+    "name": "打印",
+    "purpose": "发送到打印机",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "^play$",
+    "name": "播放",
+    "purpose": "用播放器打开",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "^preview$",
+    "name": "预览",
+    "purpose": "预览窗格查看",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "^edit$",
+    "name": "编辑",
+    "purpose": "用编辑器打开",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "7-?zip|7zip|winrar|rar\\.exe",
+    "name": "7-Zip / WinRAR",
+    "purpose": "压缩、解压",
+    "advice": "留",
+    "why": "装了就说明在用"
+  },
+  {
+    "sig": "compressed \\(zipped\\) folder context menu|compressed archive folder context menu",
+    "name": "压缩文件夹（Windows 内置）",
+    "purpose": "zip 文件夹操作",
+    "advice": "留",
+    "why": "系统自带的 zip 支持，删了就没法直接压缩 zip"
+  },
+  {
+    "sig": "tortoisesvn|^svn$|^svn_",
+    "name": "TortoiseSVN",
+    "purpose": "版本管理",
+    "advice": "留",
+    "why": "开发常用"
+  },
+  {
+    "sig": "xunlei|thundernet|迅雷",
+    "name": "迅雷下载",
+    "purpose": "用迅雷下载",
+    "advice": "删",
+    "why": "在迅雷里添加任务即可",
+    "fields": ["key", "owner", "impl", "text"]
+  },
+  {
+    "sig": "dingtalk",
+    "name": "钉钉",
+    "purpose": "发送到钉钉",
+    "advice": "删",
+    "why": "在钉钉里发文件",
+    "fields": ["key", "owner"]
+  },
+  {
+    "sig": "wechat|weixin",
+    "name": "微信",
+    "purpose": "发送到微信",
+    "advice": "看",
+    "why": "经常直接右键发文件就留",
+    "fields": ["key", "owner"]
+  },
+  {
+    "sig": "^qq$|qqextension|tencent.*qq",
+    "name": "QQ",
+    "purpose": "发送到 QQ",
+    "advice": "看",
+    "why": "经常用就留",
+    "fields": ["key", "owner"]
+  },
+  {
+    "sig": "^display$",
+    "name": "显示设置",
+    "purpose": "调分辨率/缩放",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "^personalize$",
+    "name": "个性化",
+    "purpose": "换壁纸主题",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "slideshow",
+    "name": "幻灯片放映",
+    "purpose": "壁纸轮播",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "new menu handler",
+    "name": "新建",
+    "purpose": "新建文件夹/文件",
+    "advice": "留",
+    "why": "系统核心功能"
+  },
+  {
+    "sig": "enhanced storage",
+    "name": "增强存储设备",
+    "purpose": "加密U盘管理",
+    "advice": "删",
+    "why": "没有加密U盘时是空壳"
+  },
+  {
+    "sig": "taskband pin",
+    "name": "固定到任务栏",
+    "purpose": "快捷方式放任务栏",
+    "advice": "留",
+    "why": "Windows 原生功能"
+  },
+  {
+    "sig": "opennewwindow",
+    "name": "在新窗口打开",
+    "purpose": "另开一个资源管理器",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "opennewtab",
+    "name": "在新标签页打开",
+    "purpose": "另开一个标签页",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "opennewprocess",
+    "name": "在新进程中打开",
+    "purpose": "独立进程开目录",
+    "advice": "删",
+    "why": "极少用，排障时才需要"
+  },
+  {
+    "sig": "hrshellext",
+    "name": "火绒安全扫描",
+    "purpose": "右键查杀文件",
+    "advice": "留",
+    "why": "装了火绒就用得上"
+  },
+  {
+    "sig": "hrshred",
+    "name": "火绒文件粉碎",
+    "purpose": "彻底删除文件",
+    "advice": "看",
+    "why": "要彻底抹掉文件才用得上"
+  },
+  {
+    "sig": "^(?:115|115pan|115yunpan|115netdisk|115browser|life115)",
+    "name": "115 网盘",
+    "purpose": "上传到115",
+    "advice": "删",
+    "why": "在网盘客户端里上传即可",
+    "fields": ["key", "owner", "impl"]
+  },
+  {
+    "sig": "^cmd$|^cmd\\.exe$",
+    "name": "在此处打开命令提示符",
+    "purpose": "在目录开 CMD",
+    "advice": "留",
+    "why": "系统自带"
+  },
+  {
+    "sig": "spotlight|\\.spotlight",
+    "name": "聚焦壁纸切换",
+    "purpose": "换下一张聚焦壁纸",
+    "advice": "留",
+    "why": "Win11 桌面自带"
+  },
+  {
+    "sig": "encryption context menu|updateencryptionsettings",
+    "name": "EFS 加密",
+    "purpose": "加密文件/文件夹",
+    "advice": "删",
+    "why": "个人电脑几乎不用，误点还可能锁死文件"
+  },
+  {
+    "sig": "pin to start|start menu pin|start screen",
+    "name": "固定到「开始」屏幕",
+    "purpose": "快捷方式放开始菜单",
+    "advice": "留",
+    "why": "Windows 原生功能"
+  },
+  {
+    "sig": "^internet shortcut$",
+    "name": "Internet 快捷方式",
+    "purpose": "网址快捷方式的操作项",
+    "advice": "留",
+    "why": "Windows 内置"
+  },
+  {
+    "sig": "^shortcut$",
+    "name": "快捷方式",
+    "purpose": "快捷方式的操作项",
+    "advice": "留",
+    "why": "Windows 内置"
+  },
+  {
+    "sig": "^open containing folder menu$",
+    "name": "打开所在文件夹",
+    "purpose": "跳到目标所在目录",
+    "advice": "留",
+    "why": "Windows 内置，快捷方式上常用"
+  },
+  {
+    "sig": "^microsoft ole db service component data links$",
+    "name": "数据链接（UDL）",
+    "purpose": "编辑 UDL 连接文件",
+    "advice": "删",
+    "why": "开发数据库时才用得上；平时是空壳"
+  },
+  {
+    "sig": "^microsoft windows font context menu handler$",
+    "name": "字体右键菜单",
+    "purpose": "安装/预览字体",
+    "advice": "留",
+    "why": "系统内置，装字体用得上"
+  },
+  {
+    "sig": "^windows photo viewer image verbs$",
+    "name": "Windows 照片查看器",
+    "purpose": "图片旋转/设为背景等",
+    "advice": "留",
+    "why": "系统自带的看图项，不装第三方看图也靠它"
+  }
+]
